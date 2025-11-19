@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖥️ Origen y Evolución del Computador</title>
+    <!-- Importación de Google Fonts: Solo necesitamos IBM Plex Mono (para todo el texto) -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuración de la fuente IBM Plex Mono para todo el documento */
+        body {
+            font-family: 'IBM Plex Mono', monospace; /* Fuente única para el cuerpo */
+            background-color: #111827; /* Gris muy oscuro / Fondo tecnológico */
+            color: #E5E7EB; /* Texto claro por defecto */
+        }
+        /* Aplica la misma fuente IBM Plex Mono a los encabezados, se mantiene el look de terminal */
+        h1, h2, h3 {
+            font-family: 'IBM Plex Mono', monospace; /* ¡Fuente unificada! */
+            /* Reducimos el espaciado para que se vea más como código/terminal */
+            letter-spacing: 0.05em; 
+        }
+        /* Estilo para acordeones cerrados */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        /* Estilo para acordeones abiertos con scroll */
+        .accordion-content.active {
+            max-height: 600px; 
+            overflow-y: auto; 
+        }
+        /* Estilo para el botón de pestaña (todos deben ser font-bold) */
+        .tab-button {
+            @apply font-bold; /* Aplicado a todos los botones de pestaña para asegurar la negrita */
+        }
+        /* Estilo para el botón de pestaña activo (INDICADOR VISUAL REFORZADO) */
+        .tab-button.active {
+            /* Nuevo aspecto: borde eléctrico, fondo más claro, texto cian brillante y sombra para destacar */
+            @apply border-b-4 border-cyan-400 bg-gray-700 text-cyan-300 font-bold shadow-lg; 
+        }
+        /* Estilo para hover en pestañas inactivas */
+        .tab-button:not(.active):hover {
+            @apply bg-gray-800/50 text-white;
+        }
+
+        /* --- Estilos para el indicador visual del contenido (NUEVO) --- */
+        .content-indicator {
+            padding-top: 1.5rem; /* Separación después del borde de la pestaña */
+            border-top: 5px solid transparent; /* Borde base transparente */
+            transition: border-color 0.4s ease; /* Transición suave del color */
+        }
+        /* Colores temáticos para cada clase */
+        .content-indicator-1 { border-top-color: #fbbf24; /* Amber 400 (Clase 1: Pasado) */ }
+        .content-indicator-2 { border-top-color: #4ade80; /* Green 400 (Clase 2: Electrónica) */ }
+        .content-indicator-3 { border-top-color: #a78bfa; /* Violet 400 (Clase 3: Futuro) */ }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <!-- Encabezado Principal -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-cyan-400 mb-2 tracking-wide">
+                🖥️ Origen y Evolución del Computador
+            </h1>
+            <!-- Subtítulo removido -->
+        </header>
+
+        <!-- Contenedor de Pestañas de Clase (Tarjeta principal) -->
+        <div class="relative bg-gray-800 rounded-xl shadow-2xl p-4 md:p-6 border border-gray-700">
+            
+            <!-- Botón de información ELIMINADO según solicitud del usuario -->
+
+            <!-- Navegación de Pestañas (Tabs) -->
+            <div class="flex flex-col sm:flex-row border-b border-gray-700 mb-6">
+                <button id="tab1" onclick="showClass(1)" class="tab-button active flex-1 py-3 px-4 text-center text-lg text-gray-300 transition duration-300 rounded-t-lg">
+                    Clase 1: Primeros Pasos 🕰️
+                </button>
+                <button id="tab2" onclick="showClass(2)" class="tab-button flex-1 py-3 px-4 text-center text-lg text-gray-300 transition duration-300 rounded-t-lg">
+                    Clase 2: Generaciones Electrónicas 💡
+                </button>
+                <button id="tab3" onclick="showClass(3)" class="tab-button flex-1 py-3 px-4 text-center text-lg text-gray-300 transition duration-300 rounded-t-lg">
+                    Clase 3: La Era Digital y Más Allá 🚀
+                </button>
+            </div>
+
+            <!-- Contenido de las Clases (Secciones dinámicas) -->
+            <!-- Se añade la clase base content-indicator -->
+            <div id="class-content" class="content-indicator">
+                <!-- El contenido se cargará aquí por JavaScript -->
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <script>
+        // Definición de los datos del plan de clases
+        const classData = [
+            // Clase 1: Los Primeros Pasos de la Computación
+            {
+                // Agregado font-bold
+                id: 1,
+                title: "Clase 1: Los Primeros Pasos de la Computación 🕰️",
+                objective: "Comprender la necesidad humana de calcular y conocer los primeros antecedentes mecánicos y electromecánicos del computador.",
+                phases: [
+                    {
+                        name: "Inicio",
+                        time: "10 min",
+                        activity: "Actividad Rompehielos: Pregunta: '¿Qué es lo más difícil que has tenido que calcular a mano?' y '¿Cómo sería tu vida sin calculadoras o computadoras?'. Introducción al concepto de 'computar' (calcular) y la necesidad histórica de herramientas.",
+                        resources: "Pizarra/Proyector, Marcadores."
+                    },
+                    {
+                        name: "Desarrollo",
+                        time: "55 min",
+                        activity: `
+                            <p class="mb-3 font-semibold text-lg text-cyan-400">1. De la Mano a la Máquina (Antecedentes)</p>
+                            ${createHistoricalItem(
+                                "Ábaco (3000 a.C.)", 
+                                "Es un instrumento manual para calcular que consiste en un marco con varillas paralelas por donde corren cuentas movibles. Es considerado el antecedente más antiguo de las calculadoras. " +
+                                '<a href="https://www.youtube.com/watch?v=JtiUQPwPpRc" target="_blank" class="inline-flex items-center justify-center mt-3 px-4 py-2 text-sm font-semibold text-gray-900 bg-amber-400 rounded-lg shadow-md hover:bg-amber-300 transition duration-200">' +
+                                    '<svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2h-12a2 2 0 01-2-2V5zm6 2a1 1 0 00-1 1v4a1 1 0 001.521.854l3.521-2a1 1 0 000-1.708l-3.521-2A1 1 0 008.003 7z"></path></svg>' +
+                                    'Ver Video Ábaco' +
+                                '</a>',
+                                "bg-amber-900/30 border-amber-500" // Colores ajustados para fondo oscuro
+                            )}
+                            ${createHistoricalItem(
+                                "Pascalina (Blaise Pascal, 1642)", 
+                                "La Pascalina fue una de las primeras calculadoras mecánicas, capaz de realizar sumas y restas automáticamente mediante un sistema de engranajes y ruedas, sentando las bases de las máquinas de contabilidad modernas. " +
+                                '<a href="https://www.youtube.com/watch?v=e03TC6np0Nc" target="_blank" class="inline-flex items-center justify-center mt-3 px-4 py-2 text-sm font-semibold text-gray-900 bg-teal-400 rounded-lg shadow-md hover:bg-teal-300 transition duration-200">' +
+                                    '<svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2h-12a2 2 0 01-2-2V5zm6 2a1 1 0 00-1 1v4a1 1 0 001.521.854l3.521-2a1 1 0 000-1.708l-3.521-2A1 1 0 008.003 7z"></path></svg>' +
+                                    'Ver Video Pascalina' +
+                                '</a>',
+                                "bg-teal-900/30 border-teal-500" // Colores ajustados para fondo oscuro
+                            )}
+                            ${createHistoricalItem(
+                                "Máquina Analítica (Charles Babbage, 1834)", 
+                                "La Máquina Analítica, diseñada por Charles Babbage, fue el primer diseño conceptual de una computadora de propósito general, incluyendo unidades separadas para el procesamiento (Molino), la memoria (Almacén) y la entrada/salida de datos, estableciendo la arquitectura fundamental de la computación moderna. " +
+                                '<a href="https://www.youtube.com/shorts/BJzuP6dnFKw" target="_blank" class="inline-flex items-center justify-center mt-3 px-4 py-2 text-sm font-semibold text-gray-900 bg-purple-400 rounded-lg shadow-md hover:bg-purple-300 transition duration-200">' +
+                                    '<svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2h-12a2 2 0 01-2-2V5zm6 2a1 1 0 00-1 1v4a1 1 0 001.521.854l3.521-2a1 1 0 000-1.708l-3.521-2A1 1 0 008.003 7z"></path></svg>' +
+                                    'Ver Video Máquina Analítica' +
+                                '</a>',
+                                "bg-purple-900/30 border-purple-500" // Colores ajustados para fondo oscuro
+                            )}
+                            ${createHistoricalItem(
+                                "Tarjetas Perforadas (Herman Hollerith, 1890)", 
+                                "Las tarjetas perforadas fueron un medio popular para la entrada, el almacenamiento y la recuperación de datos en las primeras máquinas de procesamiento, utilizando la presencia o ausencia de agujeros para representar información, un concepto clave para el futuro almacenamiento binario. " +
+                                '<a href="https://www.youtube.com/shorts/vLm-8BQCkN8" target="_blank" class="inline-flex items-center justify-center mt-3 px-4 py-2 text-sm font-semibold text-gray-900 bg-red-400 rounded-lg shadow-md hover:bg-red-300 transition duration-200">' +
+                                    '<svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2h-12a2 2 0 01-2-2V5zm6 2a1 1 0 00-1 1v4a1 1 0 001.521.854l3.521-2a1 1 0 000-1.708l-3.521-2A1 1 0 008.003 7z"></path></svg>' +
+                                    'Ver Video Tarjetas Perforadas' +
+                                '</a>',
+                                "bg-red-900/30 border-red-500" // Colores ajustados para fondo oscuro
+                            )}
+                            
+                            <p class="mt-4 font-semibold text-lg text-cyan-400">2. Hacia lo Electrónico</p>
+                            ${createHistoricalItem(
+                                "Mark I (Harvard, 1944)", 
+                                "Fue una de las máquinas electromecánicas más famosas, construida por IBM y Harvard. Era gigantesca y ruidosa, pero vital para cálculos complejos durante la Segunda Guerra Mundial. " +
+                                '<a href="https://www.youtube.com/shorts/Tjv3smyAxpU" target="_blank" class="inline-flex items-center justify-center mt-3 px-4 py-2 text-sm font-semibold text-gray-900 bg-blue-400 rounded-lg shadow-md hover:bg-blue-300 transition duration-200">' +
+                                    '<svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2h-12a2 2 0 01-2-2V5zm6 2a1 1 0 00-1 1v4a1 1 0 001.521.854l3.521-2a1 1 0 000-1.708l-3.521-2A1 1 0 008.003 7z"></path></svg>' +
+                                    'Ver Video Mark I' +
+                                '</a>',
+                                "bg-blue-900/30 border-blue-500"
+                            )}
+                            <p class="text-gray-300">
+                                <span class="font-bold text-yellow-300">Concepto Clave:</span> La lentitud y el desgaste de las partes mecánicas (como engranajes) impulsaron la necesidad de usar electricidad (relés) para obtener mayor velocidad y fiabilidad.
+                            </p>
+                        `,
+                        resources: "Línea de tiempo sencilla en la pizarra/proyector."
+                    }
+                    /* Sección Cierre Eliminada */
+                ]
+            },
+            // Clase 2: Las Generaciones Electrónicas
+            {
+                // Agregado font-bold
+                id: 2,
+                title: "Clase 2: Las Generaciones Electrónicas 💡",
+                objective: "Identificar las primeras cuatro generaciones de computadoras, sus características tecnológicas clave y sus principales ejemplos.",
+                phases: [
+                    {
+                        name: "Inicio",
+                        time: "10 min",
+                        activity: "Revisión: Preguntas rápidas sobre la clase anterior (¿Quién es Babbage? ¿Para qué se usaron las tarjetas perforadas?). Introducción al concepto de 'Generaciones' basado en el cambio de la tecnología principal (la que las hacía funcionar).",
+                        resources: "Pizarra."
+                    },
+                    {
+                        name: "Desarrollo",
+                        time: "55 min",
+                        activity: `
+                            ${createGenerationItem(
+                                "Primera Generación (1940-1956)", 
+                                "Tubos de Vacío (Válvulas)", 
+                                `
+                                <ul class="list-disc list-inside text-base mt-1 space-y-1 text-gray-300">
+                                    <li><span class="font-bold">Tecnología principal:</span> Tubos de vacío (válvulas).</li>
+                                    <li><span class="font-bold">Tamaño y costo:</span> Enormes (ocupaban salas) y extremadamente caras.</li>
+                                    <li><span class="font-bold">Consumo y calor:</span> Alto consumo de energía y generación excesiva de calor.</li>
+                                    <li><span class="font-bold">Procesamiento:</span> Estrictamente secuencial y basado en lenguaje de máquina.</li>
+                                    <li><span class="font-bold">Velocidad:</span> Muy lentas (medidas en milisegundos).</li>
+                                    <li class="font-semibold text-white">Personajes destacados: J. Presper Eckert y John Mauchly (creadores de la ENIAC).</li>
+                                </ul>
+                                <a href="https://www.youtube.com/watch?v=AuMVvq-h5Mo&t=52s" target="_blank" 
+                                   class="inline-flex items-center justify-center mt-3 px-4 py-2 text-base font-semibold text-gray-900 bg-cyan-400 rounded-lg shadow-md hover:bg-cyan-300 transition duration-200">
+                                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2h-12a2 2 0 01-2-2V5zm6 2a1 1 0 00-1 1v4a1 1 0 001.521.854l3.521-2a1 1 0 000-1.708l-3.521-2A1 1 0 008.003 7z"></path></svg>
+                                    Ver Video ENIAC
+                                </a>
+                                `,
+                                "bg-yellow-900/30 border-yellow-500"
+                            )}
+                            ${createGenerationItem(
+                                "Segunda Generación (1956-1963)", 
+                                "Transistores", 
+                                `
+                                <ul class="list-disc list-inside text-base mt-1 space-y-1 text-gray-300">
+                                    <li><span class="font-bold">Tecnología principal:</span> Transistores (reemplazando a los tubos).</li>
+                                    <li><span class="font-bold">Tamaño:</span> Reducción significativa de tamaño.</li>
+                                    <li><span class="font-bold">Consumo y calor:</span> Menor consumo de energía y menos calor.</li>
+                                    <li><span class="font-bold">Memoria y Transferencia:</span> Uso de memoria de núcleos magnéticos (ferrita) para almacenar datos.</li>
+                                    <li><span class="font-bold">Programación:</span> Introducción de lenguajes de alto nivel (FORTRAN, COBOL).</li>
+                                    <li class="font-semibold text-white">Personajes destacados: William Shockley, John Bardeen y Walter Brattain (inventores del transistor).</li>
+                                </ul>
+                                <a href="https://www.youtube.com/watch?v=MukEdpELaMM&list=PLclhnUizRJp6Lx1qy7WVW_zuBOlyh2eZP&index=2" target="_blank" 
+                                   class="inline-flex items-center justify-center mt-3 px-4 py-2 text-base font-semibold text-gray-900 bg-lime-400 rounded-lg shadow-md hover:bg-lime-300 transition duration-200 mr-2">
+                                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2h-12a2 2 0 01-2-2V5zm6 2a1 1 0 00-1 1v4a1 1 0 001.521.854l3.521-2a1 1 0 000-1.708l-3.521-2A1 1 0 008.003 7z"></path></svg>
+                                    Video Transistores
+                                </a>
+                                `,
+                                "bg-lime-900/30 border-lime-500"
+                            )}
+                            ${createGenerationItem(
+                                "Tercera Generación (1964-1971)", 
+                                "Circuitos Integrados (Chips)", 
+                                `
+                                <ul class="list-disc list-inside text-base mt-1 space-y-1 text-gray-300">
+                                    <li><span class="font-bold">Tecnología principal:</span> Circuitos Integrados (CI).</li>
+                                    <li><span class="font-bold">Circuitos:</span> Procesamiento interno acelerado gracias a los circuitos integrados (CI).</li>
+                                    <li><span class="font-bold">Software:</span> Mayor desarrollo de sistemas operativos (multiprogramación).</li>
+                                    <li><span class="font-bold">Interacción:</span> Uso de terminales remotos y monitores.</li>
+                                    <li><span class="font-bold">Almacenamiento:</span> Uso extendido de discos magnéticos (mayor capacidad).</li>
+                                    <li class="font-semibold text-white">Personajes destacados: Jack Kilby y Robert Noyce (inventores del CI).</li>
+                                </ul>
+                                <a href="https://www.youtube.com/watch?v=JYCyragph_0&list=PLclhnUizRJp6Lx1qy7WVW_zuBOlyh2eZP&index=3" target="_blank" 
+                                   class="inline-flex items-center justify-center mt-3 px-4 py-2 text-base font-semibold text-gray-900 bg-sky-400 rounded-lg shadow-md hover:bg-sky-300 transition duration-200 mr-2">
+                                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2h-12a2 2 0 01-2-2V5zm6 2a1 1 0 00-1 1v4a1 1 0 001.521.854l3.521-2a1 1 0 000-1.708l-3.521-2A1 1 0 008.003 7z"></path></svg>
+                                    Video Circuitos Integrados
+                                </a>
+                                `,
+                                "bg-sky-900/30 border-sky-500"
+                            )}
+                            ${createGenerationItem(
+                                "Cuarta Generación (1971-1981)", 
+                                "Microprocesador (Chip VLSI)", 
+                                `
+                                <ul class="list-disc list-inside text-base mt-1 space-y-1 text-gray-300">
+                                    <li><span class="font-bold">Tecnología principal:</span> Microprocesador (VLSI) o "cerebro en un chip".</li>
+                                    <li><span class="font-bold">Definición VLSI:</span> Un chip VLSI (Integración a Muy Gran Escala) es un circuito integrado que contiene miles o millones de transistores en un solo chip.</li>
+                                    <li><span class="font-bold">Procesamiento Central:</span> El Microprocesador (CPU) gestiona todas las operaciones lógicas y de control.</li>
+                                    <li><span class="font-bold">Computadora Personal (PC):</span> Nacimiento de la PC y la democratización del cómputo.</li>
+                                    <li><span class="font-bold">Conexión:</span> Desarrollo de redes de computadoras (LAN).</li>
+                                    <li><span class="font-bold">Memoria:</span> Uso de chips de memoria más densos (RAM y ROM).</li>
+                                    <li class="font-semibold text-white">Personajes destacados: Ted Hoff (diseñó el Intel 4004), Bill Gates y Steve Jobs (popularizaron la PC).</li>
+                                </ul>
+                                <a href="https://www.youtube.com/watch?v=U4xwfanyWPs&list=PLclhnUizRJp6Lx1qy7WVW_zuBOlyh2eZP&index=4" target="_blank" 
+                                   class="inline-flex items-center justify-center mt-3 px-4 py-2 text-base font-semibold text-gray-900 bg-pink-400 rounded-lg shadow-md hover:bg-pink-300 transition duration-200 mr-2">
+                                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2h-12a2 2 0 01-2-2V5zm6 2a1 1 0 00-1 1v4a1 1 0 001.521.854l3.521-2a1 1 0 000-1.708l-3.521-2A1 1 0 008.003 7z"></path></svg>
+                                    Video Microprocesador
+                                </a>
+                                `,
+                                "bg-pink-900/30 border-pink-500"
+                            )}
+                        `,
+                        resources: "Tabla comparativa generacional en el proyector."
+                    }
+                    /* Sección Cierre Eliminada */
+                ]
+            }
+            // Clase 3: La Era Digital y Más Allá (Contenido de Placeholder)
+            ,
+            {
+                // Agregado font-bold
+                id: 3,
+                title: "Clase 3: La Era Digital y Más Allá 🚀",
+                objective: "Analizar el impacto de la Quinta Generación y explorar las tendencias futuras de la computación.",
+                phases: [
+                    {
+                        name: "Inicio",
+                        time: "10 min",
+                        activity: "Mesa Redonda: ¿Cuál de las primeras cuatro generaciones crees que tuvo el mayor impacto en la sociedad? Introducción a la idea de que la tecnología actual ya no se define solo por el hardware.",
+                        resources: "Pizarra, Marcadores."
+                    },
+                    {
+                        name: "Desarrollo",
+                        time: "55 min",
+                        activity: `
+                            ${createGenerationItem(
+                                "Quinta Generación (1982-Actual)", 
+                                "Inteligencia Artificial y Procesamiento Paralelo", 
+                                `
+                                <ul class="list-disc list-inside text-base mt-1 space-y-1 text-gray-300">
+                                    <li><span class="font-bold">Enfoque:</span> Desarrollo de la Inteligencia Artificial (IA) y sistemas expertos.</li>
+                                    <li><span class="font-bold">Hardware:</span> Arquitecturas de procesamiento paralelo y vectorial.</li>
+                                    <li><span class="font-bold">Transmisión:</span> Uso de redes de alta velocidad (fibra óptica, banda ancha) para transferencia masiva de datos.</li>
+                                    <li><span class="font-bold">Movilidad:</span> Surgimiento de dispositivos móviles (laptops, smartphones).</li>
+                                    <li><span class="font-bold">Multimedia:</span> Enorme capacidad de manejar multimedia (audio, video).</li>
+                                    <li class="font-semibold text-white">Personajes destacados: Tim Berners-Lee (creador de la World Wide Web), Vint Cerf y Bob Kahn (Padres de Internet).</li>
+                                </ul>
+                                <a href="https://www.youtube.com/watch?v=mv802nWtqYk" target="_blank" 
+                                   class="inline-flex items-center justify-center mt-3 px-4 py-2 text-base font-semibold text-gray-900 bg-indigo-400 rounded-lg shadow-md hover:bg-indigo-300 transition duration-200">
+                                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2h-12a2 2 0 01-2-2V5zm6 2a1 1 0 00-1 1v4a1 1 0 001.521.854l3.521-2a1 1 0 000-1.708l-3.521-2A1 1 0 008.003 7z"></path></svg>
+                                    Ver Video IA
+                                </a>
+                                `,
+                                "bg-indigo-900/30 border-indigo-500"
+                            )}
+                            ${createGenerationItem(
+                                "Sexta Generación (Frontera/Futuro)", 
+                                "Computación Cuántica y Bio-Computación", 
+                                `
+                                <ul class="list-disc list-inside text-base mt-1 space-y-1 text-gray-300">
+                                    <li><span class="font-bold">Tecnología Cuántica:</span> Uso de Qubits para procesamiento (potencial exponencial).</li>
+                                    <li><span class="font-bold">Bio-Computación:</span> Investigación en computación basada en ADN.</li>
+                                    <li><span class="font-bold">Nano-Transmisión:</span> Investigación en fotónica (luz) y nano-estructuras para el transporte de información.</li>
+                                    <li><span class="font-bold">Interfaces:</span> Interfaces cerebro-computadora (BCI) avanzadas.</li>
+                                    <li><span class="font-bold">Inmersión:</span> Realidad Virtual, Aumentada y el Metaverso.</li>
+                                </ul>
+                                <a href="https://www.youtube.com/watch?v=H0AGjry6d0Y" target="_blank" 
+                                   class="inline-flex items-center justify-center mt-3 px-4 py-2 text-base font-semibold text-gray-900 bg-gray-400 rounded-lg shadow-md hover:bg-gray-300 transition duration-200">
+                                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2h-12a2 2 0 01-2-2V5zm6 2a1 1 0 00-1 1v4a1 1 0 001.521.854l3.521-2a1 1 0 000-1.708l-3.521-2A1 1 0 008.003 7z"></path></svg>
+                                    Ver Video Computación Cuántica
+                                </a>
+                                `,
+                                "bg-gray-900/30 border-gray-500"
+                            )}
+                            <p class="mt-4 font-semibold text-lg text-cyan-400">Debate guiado:</p>
+                            <p class="text-gray-300">Impacto de la computación móvil y la nube en la vida diaria de los estudiantes. Discusión sobre la ética de la Inteligencia Artificial.</p>
+                        `,
+                        resources: "Videos cortos o imágenes sobre IA y computación cuántica."
+                    }
+                    /* Sección Cierre Eliminada */
+                ]
+            }
+        ];
+
+        // --- Funciones de Utilidad para Renderizar Contenido (SIN CAMBIOS) ---
+
+        /**
+         * Crea el HTML para un elemento histórico con un borde temático.
+         * Se ajustan los colores de fondo y texto para el modo oscuro.
+         */
+        function createHistoricalItem(title, description, colorClass) {
+            return `
+                <div class="border-l-4 ${colorClass} p-3 mb-3 bg-gray-700 shadow-md rounded-r-md">
+                    <h4 class="font-bold text-white">${title}</h4>
+                    <p class="text-base text-gray-300">${description}</p>
+                </div>
+            `;
+        }
+
+        /**
+         * Crea el HTML para una generación de computadoras.
+         * Se ajustan los colores de fondo y texto para el modo oscuro.
+         * El parámetro 'characteristics' ahora espera un bloque de HTML (preferiblemente un <ul> con <li>).
+         */
+        function createGenerationItem(title, technology, characteristics, colorClass) {
+            return `
+                <div class="border-t-8 ${colorClass} p-4 mb-4 bg-gray-700 rounded-lg shadow-xl">
+                    <h3 class="text-xl font-bold text-white mb-1">${title}</h3>
+                    <!-- Se agrega font-bold a technology y se ajusta la fuente del párrafo (text-base es 16px) -->
+                    <p class="text-base mb-2"><strong>Tecnología Clave:</strong> <span class="text-cyan-400 font-bold">${technology}</span></p>
+                    <div class="text-base text-gray-300">${characteristics}</div>
+                </div>
+            `;
+        }
+
+
+        /**
+         * Renderiza el contenido completo de una clase en el DOM.
+         */
+        function renderClassContent(classObj) {
+            const contentDiv = document.getElementById('class-content');
+            
+            // Título y objetivo
+            // Aplicamos font-bold directamente a h2
+            let html = `
+                <h2 class="text-3xl font-bold text-white mb-2">${classObj.title}</h2>
+                <p class="text-lg text-cyan-400 border-l-4 border-cyan-400 pl-3 mb-6 bg-indigo-900/30 p-2 rounded">
+                    <strong>Objetivo:</strong> ${classObj.objective}
+                </p>
+            `;
+
+            // Fases (Acordeón)
+            classObj.phases.forEach((phase, index) => {
+                const phaseId = `phase-${classObj.id}-${index}`;
+                html += `
+                    <div class="mb-4 rounded-xl shadow-lg border border-gray-700">
+                        <!-- Cabecera del Acordeón -->
+                        <button onclick="toggleAccordion('${phaseId}')" 
+                                class="w-full text-left p-4 flex justify-between items-center bg-gray-700 hover:bg-gray-600 transition duration-150 rounded-t-xl">
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">${phase.name}</h3>
+                            </div>
+                            <!-- Icono de flecha -->
+                            <svg id="${phaseId}-icon" class="w-6 h-6 transform transition-transform duration-300 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        
+                        <!-- Contenido del Acordeón -->
+                        <div id="${phaseId}-content" class="accordion-content">
+                            <div class="p-4 border-t border-gray-700">
+                                <div class="bg-indigo-900/40 p-3 rounded-lg mb-3">
+                                    <h4 class="font-bold text-indigo-300">Actividades y Contenido:</h4>
+                                    <!-- El contenido de 'activity' ya está limpio -->
+                                    <div class="text-gray-100 mt-1">${phase.activity}</div>
+                                </div>
+                                <!-- RECURSOS ELIMINADOS DE AQUÍ
+                                <div class="bg-gray-700 p-3 rounded-lg">
+                                    <h4 class="font-bold text-gray-300">Recursos/Materiales:</h4>
+                                    <p class="text-gray-400 mt-1">${phase.resources}</p>
+                                </div>
+                                -->
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            contentDiv.innerHTML = html;
+        }
+
+        // --- Funciones de Interacción (SIN CAMBIOS) ---
+
+        /**
+         * Cambia la clase activa y renderiza el contenido correspondiente.
+         */
+        function showClass(classId) {
+            // 1. Desactivar todas las pestañas
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // 2. Activar la pestaña seleccionada
+            const activeTab = document.getElementById(`tab${classId}`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+
+            // 3. Aplicar indicador visual al contenido (NUEVO)
+            const contentDiv = document.getElementById('class-content');
+            // Remueve las clases anteriores y añade la clase de indicador de color
+            contentDiv.className = `content-indicator content-indicator-${classId}`;
+
+            // 4. Encontrar los datos de la clase y renderizar
+            const selectedClass = classData.find(c => c.id === classId);
+            if (selectedClass) {
+                renderClassContent(selectedClass);
+                // Abrir la primera fase por defecto para mejor visualización inicial
+                const firstPhaseId = `phase-${classId}-0`;
+                toggleAccordion(firstPhaseId, true); 
+            }
+        }
+
+        /**
+         * Alterna el estado de un acordeón (abrir/cerrar).
+         */
+        function toggleAccordion(id, forceOpen = false) {
+            const content = document.getElementById(`${id}-content`);
+            const icon = document.getElementById(`${id}-icon`);
+            
+            // Si forceOpen es true, o si no está activo (cerrado)
+            if (forceOpen || !content.classList.contains('active')) {
+                // Abre el acordeón
+                content.classList.add('active');
+                icon.classList.remove('rotate-0');
+                icon.classList.add('rotate-180');
+            } else {
+                // Cierra el acordeón
+                content.classList.remove('active');
+                icon.classList.remove('rotate-180');
+                icon.classList.add('rotate-0');
+            }
+        }
+
+        // Inicializar mostrando la Clase 1 al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            showClass(1);
+        });
+
+    </script>
+    
+</body>
+</html>
